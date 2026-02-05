@@ -8,7 +8,6 @@ import (
 )
 
 type Config struct {
-	Debug  bool `json:"-"`
 	Server struct {
 		Host string `json:"host"`
 		Mac  string `json:"mac"`
@@ -18,12 +17,12 @@ type Config struct {
 }
 
 var FlagDebug = flag.Bool("debug", false, "Enable debug mode")
-var FlagConfigName = flag.String("config", "config.json", "Name of configuration json file")
+var flagConfigName = flag.String("config", "config.json", "Name of configuration json file")
 
 func Load() Config {
 	flag.Parse()
 
-	confFile, err := os.ReadFile(*FlagConfigName)
+	confFile, err := os.ReadFile(*flagConfigName)
 	if err != nil {
 		log.Fatalf("Failed to load config file: %s", err)
 	}
@@ -34,6 +33,5 @@ func Load() Config {
 		log.Fatalf("Failed to unmarshal config file: %s", err)
 	}
 
-	conf.Debug = *FlagDebug
 	return conf
 }
