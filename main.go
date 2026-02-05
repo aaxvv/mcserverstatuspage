@@ -1,9 +1,12 @@
 package main
 
-import "flag"
+import (
+	"github.com/aaxvv/mcserverstatuspage/packages/config"
+	"github.com/aaxvv/mcserverstatuspage/packages/server"
+)
 
-var FlagDebug = flag.Bool("debug", false, "Enable debug mode")
+func main() {
+	config := config.Load()
 
-func Main() {
-	flag.Parse()
+	server.Run(config)
 }
