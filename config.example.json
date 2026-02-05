@@ -3,6 +3,7 @@
         "host": "hostname",
         "mac": "aa:bb:cc:dd:ee:ff"
     },
-    "access_key": "123456",
+    "auth_key": "123456",
+    "access_token": "0123456789abcdef",
     "listen_address": "localhost:8000"
 }

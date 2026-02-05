@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/static/css/main.css">
+    <meta name="htmx-config" content='{"withCredentials":"true"}'>
     <script src="/static/js/htmx.min.js"></script>
     <title>MC Server Status</title>
 </head>
 <body>
     {{.}}
+
+    <div hx-get="/status" hx-trigger="load"></div>
 </body>
 </html>

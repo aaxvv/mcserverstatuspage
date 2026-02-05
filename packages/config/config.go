@@ -12,14 +12,17 @@ type Config struct {
 		Host string `json:"host"`
 		Mac  string `json:"mac"`
 	} `json:"server"`
-	AccessKey     string `json:"access_key"`
+	AuthKey       string `json:"auth_key"`
+	AccessToken   string `json:"access_token"`
 	ListenAddress string `json:"listen_address"`
 }
 
 var FlagDebug = flag.Bool("debug", false, "Enable debug mode")
 var flagConfigName = flag.String("config", "config.json", "Name of configuration json file")
 
-func Load() Config {
+var GlobalConfig Config
+
+func Load() {
 	flag.Parse()
 
 	confFile, err := os.ReadFile(*flagConfigName)
@@ -33,5 +36,5 @@ func Load() Config {
 		log.Fatalf("Failed to unmarshal config file: %s", err)
 	}
 
-	return conf
+	GlobalConfig = conf
 }

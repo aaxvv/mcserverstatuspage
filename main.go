@@ -6,7 +6,6 @@ import (
 )
 
 func main() {
-	config := config.Load()
-
-	server.Run(config)
+	config.Load()
+	server.Run()
 }
