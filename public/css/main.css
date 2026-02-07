@@ -1,0 +1,134 @@
+/* Constants */
+
+:root {
+    --bg-color: #eee;
+    --secondary-color: #ddd;
+    --text-color: #222;
+
+    --shadow-color: #0002;
+
+    --green: oklch(72.3% 0.219 149.579);
+    --red: oklch(57.7% 0.245 27.325);
+    --yellow: oklch(79.5% 0.184 86.047);
+    --cyan: oklch(78.9% 0.154 211.53);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #222;
+        --secondary-color: #333;
+        --text-color: #ddd;
+    }
+}
+
+/* Overrides */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.25rem;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+main {
+    margin: 16px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    width: 700px;
+}
+
+h1 {
+    margin: 0;
+}
+
+button {
+    appearance: none;
+    border: none;
+    background-color: var(--cyan);
+
+    &:hover {
+        background-color: color-mix(in lch, var(--cyan), white 15%);
+        cursor: pointer;
+    }
+
+    &:active {
+        background-color: color-mix(in lch, var(--cyan), black 5%);
+    }
+
+    &:disabled {
+        background-color: color-mix(in lch, var(--cyan), transparent 50%);
+        cursor: unset;
+    }
+}
+
+/* Layout */
+
+.box {
+    padding: 8px;
+    border-radius: 16px;
+    box-shadow: 0px 0px 4px 4px var(--shadow-color);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.v-center {
+    justify-content: center;
+}
+
+.expand {
+    height: 240px;
+}
+
+@media screen and (width < 900px) {
+    main {
+        width: unset;
+        margin: 16px 16px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Text */
+
+.text-center {
+    text-align: center;
+}
+
+.text-large {
+    font-size: 1.75rem;
+}
+
+.text-xl {
+    font-size: 2.5rem;
+}
+
+/* Backgrounds */
+
+.bg-secondary {
+    background-color: var(--secondary-color);
+}
+
+.bg-green {
+    background-color: var(--green);
+}
+
+.bg-yellow {
+    background-color: var(--yellow);
+}
+
+.bg-red {
+    background-color: var(--red);
+}

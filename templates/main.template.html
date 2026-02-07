@@ -9,8 +9,30 @@
     <title>MC Server Status</title>
 </head>
 <body>
-    {{.}}
+    <main>
+        <h1 class="text-center">Minecraft Server Control</h1>
 
-    <div hx-get="/status" hx-trigger="load"></div>
+        <div class="box card {{.StatusBgClass}} text-center v-center expand">
+            <span class="text-xl">Server {{.State.String}}</span>
+            <!-- <span class="text-large">(for 16h)</span> -->
+        </div>
+
+        <button class="box text-center text-large" hx-post="/wake" hx-target="main" hx-select="main" hx-swap="outerHTML" {{if (gt .State 0)}} disabled {{end}}>
+            Start
+        </button>
+
+        <div class="box card bg-secondary text-center expand">
+            <h1>Players Online</h1>
+            <div class="grid">
+                {{range .Players}}
+                    <span>{{.}}</span>
+                {{end}}
+            </div>
+        </div>
+
+        {{if (eq .State 1)}}
+            <div hx-get="/" hx-target="main" hx-select="main" hx-trigger="load delay:1s" hx-swap="outerHTML"></div> 
+        {{end}}
+    </main>
 </body>
 </html>
