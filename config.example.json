@@ -5,5 +5,7 @@
     },
     "auth_key": "123456",
     "access_token": "0123456789abcdef",
-    "listen_address": "localhost:8000"
+    "listen_address": "localhost:8000",
+    "boot_timeout": 120,
+    "mc_timeout": 120
 }

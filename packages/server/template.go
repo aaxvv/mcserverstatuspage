@@ -13,9 +13,10 @@ import (
 var pageTemplate = template.Must(template.New("main.template.html").Parse(templates.EmbedTemplate))
 
 type TemplateArgs struct {
-	StatusBgClass string
-	State         OnlineState
-	Players       []string
+	StatusBgClass       string
+	State               OnlineState
+	Players             []string
+	TimeSinceLastChange string
 }
 
 func GetTemplate() *template.Template {

@@ -1,8 +1,9 @@
 package server
 
 import (
-	"log"
+	"fmt"
 	"net/http"
+	"time"
 
 	"github.com/aaxvv/mcserverstatuspage/packages/config"
 	"github.com/aaxvv/mcserverstatuspage/public"
@@ -23,20 +24,69 @@ func handleAuth(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func handleHome(w http.ResponseWriter, r *http.Request) {
-	templ := GetTemplate()
-	templ.Execute(w, "Hello")
+func bgClassForState(state OnlineState) string {
+	switch state {
+	case StateBootingWaitingForPing, StateBootingWaitingForMc:
+		return "bg-yellow"
+	case StateOffline, StateBootFailed, StateMcFailed:
+		return "bg-red"
+	case StateOnline:
+		return "bg-green"
+	}
+
+	panic(fmt.Sprintf("unexpected server.OnlineState: %#v", state))
 }
 
-func handleStatus(w http.ResponseWriter, r *http.Request) {
-	log.Printf("Cookies: %v", r.Header.Get("Cookie"))
+func formatDuration(timeOfLastChange time.Time) string {
+	duration := time.Since(timeOfLastChange)
+
+	if duration < time.Minute {
+		return fmt.Sprintf("%ds", int32(duration.Seconds()))
+	} else if duration < time.Hour {
+		return fmt.Sprintf("%dm", int32(duration.Minutes()))
+	} else {
+		return fmt.Sprintf("%dh", int32(duration.Hours()))
+	}
+}
+
+func handleHome(w http.ResponseWriter, r *http.Request) {
+	state := GetServerState()
+
+	err := GetTemplate().Execute(w, TemplateArgs{
+		StatusBgClass:       bgClassForState(state.State),
+		State:               state.State,
+		Players:             state.Players,
+		TimeSinceLastChange: formatDuration(state.Since),
+	})
+
+	if err != nil {
+		LogErr("Template execution failed: %s", err)
+	}
+}
+
+func handleWake(w http.ResponseWriter, r *http.Request) {
+	state := RequestWake()
+
+	err := GetTemplate().Execute(w, TemplateArgs{
+		StatusBgClass:       bgClassForState(state.State),
+		State:               state.State,
+		Players:             state.Players,
+		TimeSinceLastChange: formatDuration(state.Since),
+	})
+
+	if err != nil {
+		LogErr("Template execution failed: %s", err)
+	}
 }
 
 func Run() {
+	StartMonitoringGoroutine()
+
 	http.HandleFunc("GET /auth", handleAuth)
 
 	http.Handle("GET /{$}", allMiddleware(http.HandlerFunc(handleHome)))
-	http.Handle("GET /status", allMiddleware(http.HandlerFunc(handleStatus)))
+	http.Handle("POST /wake", allMiddleware(http.HandlerFunc(handleWake)))
+
 	fileServer := http.FileServerFS(public.PublicFS)
 	if *config.FlagDebug {
 		fileServer = http.FileServer(http.Dir("./public"))

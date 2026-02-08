@@ -15,6 +15,8 @@ type Config struct {
 	AuthKey       string `json:"auth_key"`
 	AccessToken   string `json:"access_token"`
 	ListenAddress string `json:"listen_address"`
+	BootTimeout   int32  `json:"boot_timeout"`
+	McTimeout     int32  `json:"mc_timeout"`
 }
 
 var FlagDebug = flag.Bool("debug", false, "Enable debug mode")
