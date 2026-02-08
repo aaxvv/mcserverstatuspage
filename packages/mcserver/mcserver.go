@@ -1,4 +1,4 @@
-package minecraftserver
+package mcserver
 
 import (
 	"github.com/dreamscached/minequery/v2"
