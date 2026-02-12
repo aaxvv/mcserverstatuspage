@@ -22,7 +22,7 @@ func authMiddleware(next http.Handler) http.Handler {
 		cookie, err := r.Cookie("Token")
 		if err != nil || cookie.Value != config.GlobalConfig.AccessToken {
 			w.WriteHeader(http.StatusUnauthorized)
-			w.Write([]byte("401 Not Authorized\nAn access key is required to use this service"))
+			w.Write([]byte("401 Not Authorized\n\nAn access key is required to use this service.\nIf you were previously authenticated, your cookie may have expired."))
 			Log("%s \"%s\": %s", color.GreenString(r.Method), r.RequestURI, color.RedString("Rejected unauthorized request from %s", getRemoteAddr(r)))
 			return
 		}

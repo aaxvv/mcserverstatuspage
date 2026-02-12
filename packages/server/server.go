@@ -9,13 +9,16 @@ import (
 	"github.com/aaxvv/mcserverstatuspage/public"
 )
 
+const COOKIE_EXPIRATION_TIME = time.Hour * 25 * 365
+
 func handleAuth(w http.ResponseWriter, r *http.Request) {
 	key := r.URL.Query().Get("key")
 	if key == config.GlobalConfig.AuthKey {
 		cookie := &http.Cookie{
-			Name:   "Token",
-			Value:  config.GlobalConfig.AccessToken,
-			Secure: true,
+			Name:    "Token",
+			Value:   config.GlobalConfig.AccessToken,
+			Secure:  true,
+			Expires: time.Now().Add(COOKIE_EXPIRATION_TIME),
 		}
 		w.Header().Add("Set-Cookie", cookie.String())
 		http.Redirect(w, r, "/", http.StatusTemporaryRedirect)
@@ -82,7 +85,7 @@ func handleWake(w http.ResponseWriter, r *http.Request) {
 func Run() {
 	StartMonitoringGoroutine()
 
-	http.HandleFunc("GET /auth", handleAuth)
+	http.Handle("GET /auth", loggingMiddleware(http.HandlerFunc(handleAuth)))
 
 	http.Handle("GET /{$}", allMiddleware(http.HandlerFunc(handleHome)))
 	http.Handle("POST /wake", allMiddleware(http.HandlerFunc(handleWake)))
