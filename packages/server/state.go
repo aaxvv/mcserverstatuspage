@@ -127,7 +127,9 @@ func monitoringGoroutine() {
 			LogErr("Ping to server failed: %s", err)
 		}
 
-		if err != nil || !up {
+		// only do this part if not in booting failed state, otherwise we would
+		// always immediately overwrite that state and it would barely show up
+		if (err != nil || !up) && (currState.State != StateBootFailed) {
 			// server not responding
 			if currState.State == StateBootingWaitingForPing {
 				// currently waiting for boot
@@ -146,7 +148,7 @@ func monitoringGoroutine() {
 				LogDebug("Server not up and not within boot timeout -> setting to offline")
 				updateState(ServerState{
 					State: StateOffline,
-				}, false)
+				}, true)
 			}
 			continue
 		}
