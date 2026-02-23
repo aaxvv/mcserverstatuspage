@@ -1,6 +1,8 @@
 package mcserver
 
 import (
+	"slices"
+
 	"github.com/dreamscached/minequery/v2"
 )
 
@@ -21,6 +23,8 @@ func ServerListPing(serverHost string, minecraftPort int) (PlayerList, error) {
 	for _, player := range status.SamplePlayers {
 		names = append(names, player.Nickname)
 	}
+
+	slices.Sort(names)
 
 	return PlayerList{
 		Count:     status.OnlinePlayers,
