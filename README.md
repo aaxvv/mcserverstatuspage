@@ -7,7 +7,7 @@ The `build-cross` scripts are used to build the executable for the Raspberry Pi'
 
 ## Configuration
 Configuration is set via the `config.json` file.
-```JSON
+```JSON5
 {
     // PC that's running the minecraft server
     // It should be configured to start the minecraft server automatically on boot
